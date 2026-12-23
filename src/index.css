@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #06232a);
+  --ink: light-dark(#0d2b33, #e9f6f6);
+  --soft: light-dark(#4a656c, #a3bfc3);
+  --field: light-dark(#d9f1f0, #0f3d47);
+  --deep: light-dark(#075360, #8fe3e6);
+  --qibla: light-dark(#d5311f, #ff6b55);
+  --qibla-strong: light-dark(#c42a19, #c93826);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-field: var(--field);
+  --color-deep: var(--deep);
+  --color-qibla: var(--qibla);
+  --color-qibla-strong: var(--qibla-strong);
+  --color-globe: #075360;
+  --font-sans: 'Readex Pro Variable', system-ui, sans-serif;
+  --font-display: 'Reem Kufi Variable', 'Readex Pro Variable', sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-weight: 350;
+  }
+  :focus-visible {
+    outline: 3px solid var(--qibla);
+    outline-offset: 2px;
+  }
+  footer a {
+    text-decoration: underline;
+  }
+}

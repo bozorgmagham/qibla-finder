@@ -20,15 +20,15 @@ export function QiblaResultPanel({ place, qibla }: { place: Place; qibla: QiblaR
       ? `This uses the centre of ${place.name}. Choose a city for the bearing where you are.`
       : NOTES[kind];
   return (
-    <section aria-label="Qibla bearing">
-      <div className="grid items-center gap-x-6 gap-y-4 min-[480px]:grid-cols-[minmax(0,1fr)_minmax(0,15rem)]">
+    <section aria-label="Qibla bearing" className="@container">
+      <div className="grid items-center gap-x-6 gap-y-4 @min-[24rem]:grid-cols-[minmax(0,1fr)_min(15rem,42%)]">
         <div aria-live="polite">
           <h2 className="text-lg">Qibla from {place.type === 'coordinates' ? 'these coordinates' : place.name}</h2>
           {bearing === null ? (
             <p className="font-display text-4xl leading-tight">{kind === 'at-kaaba' ? 'You are there' : 'Any direction'}</p>
           ) : (
             <>
-              <p data-testid="bearing" className="font-display text-[clamp(3.75rem,8vw,5.25rem)] leading-none text-qibla tabular-nums">
+              <p data-testid="bearing" className="font-display text-[4rem] @min-[24rem]:text-[min(14.5cqi,5.25rem)] leading-none text-qibla tabular-nums">
                 {formatBearing(bearing)}°
               </p>
               <p className="mt-1 text-lg">Clockwise from true north</p>
